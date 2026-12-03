@@ -1733,12 +1733,10 @@ html, body { width:100%; max-width:100%; overflow-x:clip !important; }
 #main-table-scroll table.payroll-responsive-table td:nth-child(4),
 #main-table-scroll table.payroll-responsive-table th:nth-child(5),
 #main-table-scroll table.payroll-responsive-table td:nth-child(5),
+#main-table-scroll table.payroll-responsive-table th:nth-child(6),
+#main-table-scroll table.payroll-responsive-table td:nth-child(6),
 #main-table-scroll table.payroll-responsive-table th:nth-child(7),
 #main-table-scroll table.payroll-responsive-table td:nth-child(7) { width:5.2%; }
-#main-table-scroll table.payroll-responsive-table th:nth-child(6),
-#main-table-scroll table.payroll-responsive-table td:nth-child(6) {
-  width:6.8%; white-space:nowrap !important;
-}
 #main-table-scroll table.payroll-responsive-table th:nth-child(8),
 #main-table-scroll table.payroll-responsive-table td:nth-child(8),
 #main-table-scroll table.payroll-responsive-table th:nth-child(9),
