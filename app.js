@@ -1662,27 +1662,103 @@ lucide.createIcons();
 
       tbody.innerHTML = filtered.map((emp, index) => {
         const realIdx = employeesData.findIndex(e => e.empKey === emp.empKey);
-        const absenceHtml = emp.unexcusedAbsenceDays > 0
-          ? `<span class="payroll-pill payroll-pill-danger">${emp.unexcusedAbsenceDays} غياب</span>`
-          : `<span class="payroll-pill payroll-pill-success">لا يوجد</span>`;
-        const lateHtml = emp.lateMins > 0
-          ? `<span class="payroll-value-danger">${formatDuration(emp.lateMins)}</span>`
-          : `<span class="payroll-value-success">منتظم</span>`;
-        const overtimeHtml = emp.overtimeMins > 0
-          ? `<span class="payroll-value-success">+${formatDuration(emp.overtimeMins)}</span>`
-          : `<span class="text-slate-400">—</span>`;
         return `
-          <tr id="row-${realIdx}" class="payroll-employee-row">
-            <td class="payroll-cell payroll-cell-index">${index + 1}</td>
-            <td class="payroll-cell payroll-cell-employee"><div class="font-bold">${emp.empName}</div><div class="payroll-subtext">ID: ${emp.empId}</div></td>
-            <td class="payroll-cell payroll-cell-attendance"><div class="payroll-main-value">${emp.presentDays} يوم حضور</div><div class="payroll-subtext">${absenceHtml} <span class="mx-1">•</span> ${cfg.allowedLeaves}+ إجازة</div></td>
-            <td class="payroll-cell payroll-cell-time"><div class="payroll-main-value">${formatDuration(emp.workedMins)}</div><div class="payroll-subtext">ساعات العمل</div><div class="payroll-subtext">تأخير: ${lateHtml} <span class="mx-1">•</span> إضافي: ${overtimeHtml}</div></td>
-            <td class="payroll-cell payroll-cell-base"><label class="payroll-field-label">الراتب الأساسي</label><input type="number" step="50" min="0" ${disabledAttr} value="${emp.baseSalary || ''}" placeholder="الراتب" oninput="updateEmployeeField('${emp.empKey}', 'baseSalary', this.value)" class="payroll-input payroll-input-base" /></td>
-            <td class="payroll-cell payroll-cell-deductions"><label class="payroll-field-label">الخصومات</label><div class="payroll-main-value text-rose-600 cell-total-ded">${emp.totalAttendanceDeduction > 0 ? `-${formatMoney(emp.totalAttendanceDeduction)}` : '0.00'}</div><div class="payroll-subtext">غياب ${formatMoney(emp.absenceDeduction)} · تأخير ${formatMoney(emp.lateDeduction)}</div></td>
-            <td class="payroll-cell payroll-cell-additions"><label class="payroll-field-label">الإضافات والبدلات</label><div class="payroll-inline-fields"><label>إضافي <b class="cell-ot-pay">${emp.overtimePay > 0 ? '+' + formatMoney(emp.overtimePay) : '0.00'}</b></label><label>سهر <input type="number" min="0" step="10" ${disabledAttr} value="${emp.nightShiftAllowance || ''}" placeholder="0" oninput="updateEmployeeField('${emp.empKey}', 'nightShiftAllowance', this.value)" class="payroll-input payroll-input-mini" /></label><label>عمولة <input type="number" min="0" step="10" ${disabledAttr} value="${emp.salesCommission || ''}" placeholder="0" oninput="updateEmployeeField('${emp.empKey}', 'salesCommission', this.value)" class="payroll-input payroll-input-mini" /></label></div></td>
-            <td class="payroll-cell payroll-cell-adjustments"><label class="payroll-field-label">تسويات أخرى</label><div class="payroll-inline-fields"><label>سلفة <input type="number" min="0" step="10" ${disabledAttr} value="${emp.advance || ''}" placeholder="0" oninput="updateEmployeeField('${emp.empKey}', 'advance', this.value)" class="payroll-input payroll-input-mini" /></label><label>حافز <input type="number" min="0" ${disabledAttr} value="${emp.bonus || ''}" placeholder="0" oninput="updateEmployeeField('${emp.empKey}', 'bonus', this.value)" class="payroll-input payroll-input-mini" /></label><label>خصم <input type="number" min="0" ${disabledAttr} value="${emp.manualDeduction || ''}" placeholder="0" oninput="updateEmployeeField('${emp.empKey}', 'manualDeduction', this.value)" class="payroll-input payroll-input-mini" /></label></div></td>
-            <td class="payroll-cell payroll-cell-net"><div class="payroll-net-value cell-net">${formatMoney(emp.netSalary)} ج.م</div><button onclick="openDetailsModal('${emp.empKey}')" class="payroll-review-button"><i data-lucide="file-check-2" class="w-3.5 h-3.5"></i> مراجعة</button></td>
-          </tr>`;
+          <tr id="row-${realIdx}" class="hover:bg-slate-50/90 transition group bg-white">
+            <td class="py-3 px-2.5 font-bold text-slate-400">${index + 1}</td>
+            <td class="py-3 px-2.5 sticky right-0 bg-white group-hover:bg-slate-50 z-10 border-l border-slate-100 ofaq-sticky-employee">
+              <div class="font-bold text-slate-800 whitespace-nowrap">${emp.empName}</div>
+              <div class="text-[11px] text-slate-400 font-mono">ID: ${emp.empId}</div>
+            </td>
+            <td class="py-3 px-2.5 text-center">
+              <span class="inline-flex items-center justify-center bg-blue-50 text-blue-700 font-bold px-2 py-0.5 rounded-full text-xs">
+                ${emp.presentDays} يوم
+              </span>
+              <div class="text-[10px] text-emerald-700 font-semibold mt-0.5">+${cfg.allowedLeaves} إجازة</div>
+            </td>
+            <td class="py-3 px-2.5 text-center whitespace-nowrap">
+              ${emp.unexcusedAbsenceDays > 0
+                ? `<span class="bg-rose-100 text-rose-800 border border-rose-300 font-extrabold px-2 py-0.5 rounded-md text-xs">${emp.unexcusedAbsenceDays} غياب</span>`
+                : `<span class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded-md text-xs">لا يوجد</span>`
+              }
+            </td>
+            <td class="py-3 px-2.5 text-center font-bold text-teal-800 whitespace-nowrap">
+              ${formatDuration(emp.workedMins)}
+            </td>
+            <td class="py-3 px-2.5 text-center whitespace-nowrap">
+              ${emp.lateMins > 0 
+                ? `<span class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2 py-0.5 rounded-md text-xs">${formatDuration(emp.lateMins)}</span>`
+                : `<span class="text-emerald-600 font-semibold text-xs">منتظم</span>`
+              }
+            </td>
+            <td class="py-3 px-2.5 text-center whitespace-nowrap">
+              ${emp.overtimeMins > 0 
+                ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-md text-xs">+${formatDuration(emp.overtimeMins)}</span>`
+                : `<span class="text-slate-400 text-xs">-</span>`
+              }
+            </td>
+            <td class="py-3 px-2.5 bg-blue-50/30">
+              <input type="number" step="50" min="0" ${disabledAttr}
+                value="${emp.baseSalary || ''}"
+                placeholder="الراتب"
+                oninput="updateEmployeeField('${emp.empKey}', 'baseSalary', this.value)"
+                class="w-24 rounded-lg border border-blue-200 focus:border-blue-600 focus:ring-2 focus:ring-blue-200 bg-white px-2 py-1.5 text-xs font-extrabold text-slate-900 outline-none text-center disabled:bg-slate-100" />
+            </td>
+            <td class="py-3 px-2.5 text-center font-bold text-rose-600 whitespace-nowrap cell-total-ded">
+              ${emp.totalAttendanceDeduction > 0
+                ? `<div>-${formatMoney(emp.totalAttendanceDeduction)}</div><div class="text-[10px] text-slate-400 font-normal">غ:${formatMoney(emp.absenceDeduction)} ت:${formatMoney(emp.lateDeduction)}</div>`
+                : '0.00'
+              }
+            </td>
+            <td class="py-3 px-2.5 text-center font-bold text-emerald-600 whitespace-nowrap cell-ot-pay">
+              ${emp.overtimePay > 0 ? `+${formatMoney(emp.overtimePay)}` : '0.00'}
+            </td>
+            <td class="py-3 px-2.5">
+              <input type="number" min="0" step="10" ${disabledAttr} title="بدل سهر (+)" placeholder="بدل سهر"
+                value="${emp.nightShiftAllowance || ''}"
+                oninput="updateEmployeeField('${emp.empKey}', 'nightShiftAllowance', this.value)"
+                class="w-20 rounded-lg border border-amber-300 bg-amber-50/40 focus:border-amber-500 px-2 py-1 text-xs font-bold text-amber-900 outline-none text-center disabled:bg-slate-100" />
+            </td>
+            <td class="py-3 px-2.5">
+              <input type="number" min="0" step="10" ${disabledAttr} title="عمولات البيع (+)" placeholder="عمولة"
+                value="${emp.salesCommission || ''}"
+                oninput="updateEmployeeField('${emp.empKey}', 'salesCommission', this.value)"
+                class="w-20 rounded-lg border border-cyan-300 bg-cyan-50/40 focus:border-cyan-500 px-2 py-1 text-xs font-bold text-cyan-900 outline-none text-center disabled:bg-slate-100" />
+            </td>
+            <td class="py-3 px-2.5">
+              <input type="number" min="0" step="10" ${disabledAttr} title="سلف مستحقة الخصم (-)" placeholder="سلفة"
+                value="${emp.advance || ''}"
+                oninput="updateEmployeeField('${emp.empKey}', 'advance', this.value)"
+                class="w-20 rounded-lg border border-rose-300 bg-rose-50/40 focus:border-rose-500 px-2 py-1 text-xs font-bold text-rose-900 outline-none text-center disabled:bg-slate-100" />
+            </td>
+            <td class="py-3 px-2.5">
+              <div class="flex items-center gap-1">
+                <input type="number" ${disabledAttr} title="حوافز / بدلات (+)" placeholder="+بدل"
+                  value="${emp.bonus || ''}"
+                  oninput="updateEmployeeField('${emp.empKey}', 'bonus', this.value)"
+                  class="w-14 rounded border border-emerald-200 bg-emerald-50/30 px-1 py-1 text-xs font-bold text-emerald-800 outline-none text-center disabled:bg-slate-100" />
+                <input type="number" ${disabledAttr} title="خصومات إضافية (-)" placeholder="-خصم"
+                  value="${emp.manualDeduction || ''}"
+                  oninput="updateEmployeeField('${emp.empKey}', 'manualDeduction', this.value)"
+                  class="w-14 rounded border border-rose-200 bg-rose-50/30 px-1 py-1 text-xs font-bold text-rose-800 outline-none text-center disabled:bg-slate-100" />
+              </div>
+            </td>
+            <td class="py-3 px-2.5">
+              <input type="text" ${disabledAttr} value="${(emp.notes || '').replace(/"/g, '&quot;')}"
+                placeholder="ملاحظات..."
+                oninput="updateEmployeeField('${emp.empKey}', 'notes', this.value)"
+                class="w-32 rounded-lg border border-slate-200 focus:border-indigo-500 bg-white px-2 py-1.5 text-xs text-slate-700 outline-none disabled:bg-slate-100" />
+            </td>
+            <td class="py-3 px-2.5 bg-emerald-50/50 font-extrabold text-emerald-900 text-xs sm:text-sm whitespace-nowrap cell-net">
+              ${formatMoney(emp.netSalary)} ج.م
+            </td>
+            <td class="py-3 px-2.5 text-center">
+              <button onclick="openDetailsModal('${emp.empKey}')" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200 px-2 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer whitespace-nowrap">
+                <i data-lucide="file-check-2" class="w-3.5 h-3.5"></i>
+                مراجعة
+              </button>
+            </td>
+          </tr>
+        `;
       }).join('');
 
       lucide.createIcons();

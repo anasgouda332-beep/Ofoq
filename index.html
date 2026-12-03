@@ -697,20 +697,28 @@
         <table class="payroll-responsive-table w-full text-right border-collapse">
           <thead>
             <tr class="bg-[#061524] text-white text-xs font-bold">
-              <th class="payroll-head-index">#</th>
-              <th>الموظف</th>
-              <th>ملخص الحضور</th>
-              <th>ساعات العمل</th>
-              <th>الراتب الأساسي</th>
-              <th>الخصومات</th>
-              <th>الإضافات والبدلات</th>
-              <th>تسويات أخرى</th>
-              <th>صافي الراتب والمراجعة</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap">#</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap sticky right-0 bg-[#061524] z-20 shadow-xs ofaq-sticky-employee">الموظف</th>
+                            <th class="py-3.5 px-2.5 text-center whitespace-nowrap">أيام الحضور</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">الغياب</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">ساعات العمل</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">التأخير</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">إضافي</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap bg-blue-950/80">الراتب الأساسي</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">خصم غياب/تأخير</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-emerald-300">قيمة الإضافي</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-amber-200">بدل سهر</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-cyan-200">عمولات بيع</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-rose-200">السلف (-)</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap">حوافز / خصم</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap">ملاحظات</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap bg-emerald-900 text-emerald-100">صافي الراتب</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">المراجعة</th>
             </tr>
           </thead>
           <tbody id="employees-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
             <tr>
-              <td colspan="9" class="py-16 text-center text-slate-400">
+              <td colspan="17" class="py-16 text-center text-slate-400">
                 <div class="flex flex-col items-center justify-center max-w-md mx-auto">
                   <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-3 text-emerald-600">
                     <i data-lucide="layers" class="w-8 h-8"></i>
