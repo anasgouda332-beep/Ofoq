@@ -89,8 +89,10 @@
         <img id="ofaq-loader-logo" src="" alt="Ofoq Systems Logo" />
       </div>
       <div class="ofaq-loader-title">Welcome To Ofoq Systems</div>
-      <div class="ofaq-loader-subtitle">Human Resources Management</div>
+      <div class="ofaq-loader-subtitle">HUMAN RESOURCES MANAGEMENT</div>
+      <div class="ofaq-loader-status" id="ofaq-loader-status">Initializing your workspace</div>
       <div class="ofaq-loader-track"><span></span></div>
+      <div class="ofaq-loader-footnote"><i></i> POWERED BY OFAQ SYSTEMS</div>
     </div>
   </div>
 
@@ -234,49 +236,78 @@
   </section>
 
   <!-- شاشة تسجيل الدخول الدائرية -->
-  <div id="login-screen" class="fixed inset-0 z-50 bg-gradient-to-br from-[#030912] via-[#071829] to-[#042f24] hidden items-center justify-center p-4 no-print">
-    <div class="bg-[#081523]/95 backdrop-blur-md rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-7 border border-emerald-400/35 text-white relative">
-      <button type="button" onclick="backToCompanyShowcase()" title="العودة إلى واجهة الشركة"
-        class="absolute top-4 left-4 inline-flex items-center gap-1 text-xs font-bold text-slate-300 hover:text-emerald-300 bg-white/5 hover:bg-white/10 px-2.5 py-1.5 rounded-lg border border-white/10 transition cursor-pointer">
-        <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-        <span>واجهة الشركة</span>
-      </button>
-
-      <div class="text-center mb-5 pt-2">
-        <div class="w-36 h-36 sm:w-40 sm:h-40 rounded-full overflow-hidden mx-auto mb-3.5 bg-white border-2 border-emerald-400/50 login-logo-circle flex items-center justify-center">
-          <img id="login-brand-logo" src="" alt="شعار Ofaq Systems - أفق سيستمز IT Solutions" class="w-full h-full object-cover rounded-full" />
+  <div id="login-screen" class="ofaq-login-screen fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 no-print">
+    <div class="ofaq-login-shell" dir="ltr">
+      <section class="ofaq-login-brand" aria-label="OFAQ Systems brand">
+        <div class="ofaq-login-orbit ofaq-login-orbit-one"></div>
+        <div class="ofaq-login-orbit ofaq-login-orbit-two"></div>
+        <div class="ofaq-login-brand-top">
+          <span class="ofaq-brand-mark"><img id="login-brand-logo" src="" alt="OFAQ Systems logo" /></span>
+          <span class="ofaq-brand-name">OFAQ <b>SYSTEMS</b><small>IT SOLUTIONS &amp; BUSINESS SYSTEMS</small></span>
         </div>
-        <h2 class="text-xl font-black text-emerald-400 tracking-wide">Ofaq Systems • تسجيل الدخول</h2>
-        <p class="text-xs text-slate-300 mt-1">أدخل بيانات الحساب للوصول إلى منظومة الحضور والرواتب</p>
-      </div>
-
-      <form onsubmit="handleLoginSubmit(event)" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-200 mb-1">اسم المستخدم</label>
-          <input type="text" id="login-username" required placeholder="أدخل اسم المستخدم"
-            class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 text-sm font-bold text-white placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
+        <div class="ofaq-brand-copy">
+          <span class="ofaq-overline"><i></i> PEOPLE • PERFORMANCE • PROGRESS</span>
+          <h1>Smarter people<br/><em>management.</em></h1>
+          <p>A clearer view of your people, payroll and daily operations — all in one connected workspace.</p>
         </div>
-
-        <div>
-          <label class="block text-xs font-bold text-slate-200 mb-1">كلمة المرور</label>
-          <div class="relative flex items-center">
-            <input type="password" id="login-password" required placeholder="••••"
-              class="w-full rounded-xl border border-slate-700 bg-slate-900/90 px-3.5 py-2.5 pl-11 text-sm font-bold text-white placeholder:text-slate-500 focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 outline-none" />
-            <button type="button" onclick="toggleLoginPasswordVisibility()" aria-label="إظهار أو إخفاء كلمة المرور"
-              class="absolute left-3 text-slate-400 hover:text-emerald-400 transition cursor-pointer p-1">
-              <i id="login-password-eye-icon" data-lucide="eye" class="w-4 h-4"></i>
-            </button>
-          </div>
+        <div class="ofaq-brand-footer">
+          <span class="ofaq-brand-footer-icon"><i data-lucide="shield-check"></i></span>
+          <span><b>One workspace. Total clarity.</b><small>Human Resources Management</small></span>
+          <span class="ofaq-brand-version">OFAQ HR <i></i></span>
         </div>
+      </section>
 
-        <p id="login-error" class="hidden text-xs font-bold text-rose-300 bg-rose-950/70 border border-rose-500/40 rounded-lg px-3 py-2">
-          اسم المستخدم أو كلمة المرور غير صحيحة.
-        </p>
-
-        <button type="submit" class="w-full bg-gradient-to-l from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 text-sm font-black py-3 rounded-xl shadow-lg transition cursor-pointer">
-          دخول إلى النظام
+      <section class="ofaq-login-panel" dir="rtl">
+        <button type="button" onclick="backToCompanyShowcase()" class="ofaq-back-link">
+          <i data-lucide="arrow-right"></i><span>العودة إلى واجهة الشركة</span>
         </button>
-      </form>
+
+        <div class="ofaq-login-form-wrap">
+          <div class="ofaq-mobile-brand">
+            <span class="ofaq-mobile-logo"><img src="" alt="OFAQ Systems" id="login-brand-logo-mobile" /></span>
+            <span>OFAQ <b>SYSTEMS</b></span>
+          </div>
+          <span class="ofaq-login-kicker">مساحة العمل الخاصة بك</span>
+          <h2>مرحباً بعودتك</h2>
+          <p class="ofaq-login-description">سجّل الدخول للمتابعة إلى نظام إدارة الموارد البشرية.</p>
+
+          <form onsubmit="handleLoginSubmit(event)" class="ofaq-login-form">
+            <div class="ofaq-field">
+              <label for="login-username">اسم المستخدم</label>
+              <div class="ofaq-input-wrap">
+                <i data-lucide="user-round"></i>
+                <input type="text" id="login-username" required autocomplete="username" placeholder="أدخل اسم المستخدم" />
+              </div>
+            </div>
+
+            <div class="ofaq-field">
+              <label for="login-password">كلمة المرور</label>
+              <div class="ofaq-input-wrap">
+                <i data-lucide="lock-keyhole"></i>
+                <input type="password" id="login-password" required autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+                <button type="button" onclick="toggleLoginPasswordVisibility()" aria-label="إظهار أو إخفاء كلمة المرور" class="ofaq-password-toggle">
+                  <i id="login-password-eye-icon" data-lucide="eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <p id="login-error" class="hidden ofaq-login-error" role="alert">
+              <i data-lucide="alert-circle"></i><span>اسم المستخدم أو كلمة المرور غير صحيحة.</span>
+            </p>
+
+            <button type="submit" class="ofaq-submit-button">
+              <span>تسجيل الدخول</span><i data-lucide="arrow-left"></i>
+            </button>
+          </form>
+
+          <div class="ofaq-login-secure"><i data-lucide="shield-check"></i><span>دخول آمن إلى مساحة العمل</span></div>
+        </div>
+
+        <div class="ofaq-login-panel-footer">
+          <span>© 2026 OFAQ Systems</span>
+          <span>مصمم لإدارة أفضل</span>
+        </div>
+      </section>
     </div>
   </div>
 
