@@ -1811,3 +1811,51 @@ html, body { width:100%; max-width:100%; overflow-x:clip !important; }
 .formula-line bdi { direction:ltr; unicode-bidi:isolate; display:inline-block; font-variant-numeric:tabular-nums; }
 #modal-formula-box { min-width:0; overflow-wrap:anywhere; }
 #modal-formula-box > .grid > div { min-width:0; }
+
+/* Payroll duration fix: keep hour/minute labels on one line */
+#main-table-scroll {
+  overflow-x: auto !important;
+  overflow-y: visible !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+#main-table-scroll table.payroll-responsive-table {
+  table-layout: auto !important;
+  min-width: 1250px !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+#main-table-scroll table.payroll-responsive-table th:nth-child(5),
+#main-table-scroll table.payroll-responsive-table td:nth-child(5),
+#main-table-scroll table.payroll-responsive-table th:nth-child(6),
+#main-table-scroll table.payroll-responsive-table td:nth-child(6),
+#main-table-scroll table.payroll-responsive-table th:nth-child(7),
+#main-table-scroll table.payroll-responsive-table td:nth-child(7) {
+  min-width: 82px !important;
+  max-width: none !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
+#main-table-scroll .payroll-duration-cell {
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+}
+
+#main-table-scroll .payroll-duration-value {
+  display: inline-block !important;
+  white-space: nowrap !important;
+  overflow-wrap: normal !important;
+  word-break: keep-all !important;
+  direction: rtl;
+  unicode-bidi: isolate;
+}
+
+@media (max-width: 760px) {
+  #main-table-scroll table.payroll-responsive-table {
+    min-width: 680px !important;
+  }
+}

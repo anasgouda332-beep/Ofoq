@@ -1681,18 +1681,18 @@ lucide.createIcons();
                 : `<span class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded-md text-xs">لا يوجد</span>`
               }
             </td>
-            <td class="py-3 px-2.5 text-center font-bold text-teal-800 whitespace-nowrap">
-              ${formatDuration(emp.workedMins)}
+            <td class="py-3 px-2.5 text-center font-bold text-teal-800 payroll-duration-cell">
+              <span class="payroll-duration-value">${formatDuration(emp.workedMins)}</span>
             </td>
-            <td class="py-3 px-2.5 text-center whitespace-nowrap">
-              ${emp.lateMins > 0 
-                ? `<span class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2 py-0.5 rounded-md text-xs">${formatDuration(emp.lateMins)}</span>`
+            <td class="py-3 px-2.5 text-center payroll-duration-cell">
+              ${emp.lateMins > 0
+                ? `<span class="payroll-duration-value bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2 py-0.5 rounded-md text-xs">${formatDuration(emp.lateMins)}</span>`
                 : `<span class="text-emerald-600 font-semibold text-xs">منتظم</span>`
               }
             </td>
-            <td class="py-3 px-2.5 text-center whitespace-nowrap">
-              ${emp.overtimeMins > 0 
-                ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-md text-xs">+${formatDuration(emp.overtimeMins)}</span>`
+            <td class="py-3 px-2.5 text-center payroll-duration-cell">
+              ${emp.overtimeMins > 0
+                ? `<span class="payroll-duration-value bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-md text-xs">+${formatDuration(emp.overtimeMins)}</span>`
                 : `<span class="text-slate-400 text-xs">-</span>`
               }
             </td>

@@ -693,49 +693,173 @@
         <span class="font-semibold">كشف الرواتب — عرض متكيف مع مساحة الشاشة</span>
       </div>
 
-      <div id="main-table-scroll" class="table-scroll-wrapper">
-        <table class="payroll-responsive-table w-full text-right border-collapse">
-          <thead>
-            <tr class="bg-[#061524] text-white text-xs font-bold">
-              <th class="py-3.5 px-2.5 whitespace-nowrap">#</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap sticky right-0 bg-[#061524] z-20 shadow-xs ofaq-sticky-employee">الموظف</th>
-                            <th class="py-3.5 px-2.5 text-center whitespace-nowrap">أيام الحضور</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">الغياب</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">ساعات العمل</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">التأخير</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">إضافي</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap bg-blue-950/80">الراتب الأساسي</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">خصم غياب/تأخير</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-emerald-300">قيمة الإضافي</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap text-amber-200">بدل سهر</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap text-cyan-200">عمولات بيع</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap text-rose-200">السلف (-)</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap">حوافز / خصم</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap">ملاحظات</th>
-              <th class="py-3.5 px-2.5 whitespace-nowrap bg-emerald-900 text-emerald-100">صافي الراتب</th>
-              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">المراجعة</th>
-            </tr>
-          </thead>
-          <tbody id="employees-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
-            <tr>
-              <td colspan="17" class="py-16 text-center text-slate-400">
-                <div class="flex flex-col items-center justify-center max-w-md mx-auto">
-                  <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-3 text-emerald-600">
-                    <i data-lucide="layers" class="w-8 h-8"></i>
-                  </div>
-                  <p class="text-base font-bold text-slate-700">الجدول جاهز لبدء شهر جديد</p>
-                  <p class="text-xs text-slate-500 mt-1 mb-4">ارفع ملف البصمة للشهر الجديد من الأعلى، أو اختر شهراً سابقاً من قائمة "الشهور المحفوظة" للرجوع إليه.</p>
-                  <button onclick="loadDemoData()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition cursor-pointer flex items-center gap-2">
-                    <i data-lucide="play" class="w-4 h-4 text-amber-200"></i>
-                    تشغيل بيانات تجريبية
-                  </button>
-                </div>
-              </td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+    <style>
+  /* منع تقسيم الأرقام والمدد على أكثر من سطر */
+  .payroll-responsive-table th,
+  .payroll-responsive-table td {
+    white-space: nowrap !important;
+    vertical-align: middle;
+  }
+
+  /* تنسيق الجدول */
+  .table-scroll-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: visible;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .payroll-responsive-table {
+    width: 100%;
+    min-width: 1500px;
+    border-collapse: collapse;
+    text-align: right;
+  }
+
+  .payroll-responsive-table th,
+  .payroll-responsive-table td {
+    padding: 12px 10px;
+  }
+
+  /* تثبيت عمود الموظف */
+  .payroll-responsive-table th:nth-child(2),
+  .payroll-responsive-table td:nth-child(2) {
+    position: sticky;
+    right: 0;
+    z-index: 10;
+    background: white;
+  }
+
+  .payroll-responsive-table th:nth-child(2) {
+    background: #061524;
+    z-index: 30;
+  }
+
+  /* محاذاة أعمدة الوقت */
+  .payroll-responsive-table td:nth-child(5),
+  .payroll-responsive-table td:nth-child(6),
+  .payroll-responsive-table td:nth-child(7) {
+    text-align: center;
+    min-width: 100px;
+  }
+</style>
+
+<div id="main-table-scroll" class="table-scroll-wrapper">
+
+  <table class="payroll-responsive-table w-full text-right border-collapse">
+
+    <thead>
+      <tr class="bg-[#061524] text-white text-xs font-bold">
+
+        <th class="py-3.5 px-2.5">#</th>
+
+        <th class="py-3.5 px-2.5 sticky right-0 bg-[#061524] z-20">
+          الموظف
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center">
+          أيام الحضور
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center text-rose-300">
+          الغياب
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center">
+          ساعات العمل
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center text-rose-300">
+          التأخير
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center">
+          إضافي
+        </th>
+
+        <th class="py-3.5 px-2.5 bg-blue-950/80">
+          الراتب الأساسي
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center text-rose-300">
+          خصم غياب/تأخير
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center text-emerald-300">
+          قيمة الإضافي
+        </th>
+
+        <th class="py-3.5 px-2.5 text-amber-200">
+          بدل سهر
+        </th>
+
+        <th class="py-3.5 px-2.5 text-cyan-200">
+          عمولات بيع
+        </th>
+
+        <th class="py-3.5 px-2.5 text-rose-200">
+          السلف (-)
+        </th>
+
+        <th class="py-3.5 px-2.5">
+          حوافز / خصم
+        </th>
+
+        <th class="py-3.5 px-2.5">
+          ملاحظات
+        </th>
+
+        <th class="py-3.5 px-2.5 bg-emerald-900 text-emerald-100">
+          صافي الراتب
+        </th>
+
+        <th class="py-3.5 px-2.5 text-center">
+          المراجعة
+        </th>
+
+      </tr>
+    </thead>
+
+    <tbody id="employees-tbody"
+      class="divide-y divide-slate-200 text-xs sm:text-sm">
+
+      <tr>
+        <td colspan="17"
+          class="py-16 text-center text-slate-400">
+
+          <div class="flex flex-col items-center justify-center max-w-md mx-auto">
+
+            <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-3 text-emerald-600">
+              <i data-lucide="layers" class="w-8 h-8"></i>
+            </div>
+
+            <p class="text-base font-bold text-slate-700">
+              الجدول جاهز لبدء شهر جديد
+            </p>
+
+            <p class="text-xs text-slate-500 mt-1 mb-4">
+              ارفع ملف البصمة للشهر الجديد من الأعلى، أو اختر شهراً سابقاً من قائمة الشهور المحفوظة للرجوع إليه.
+            </p>
+
+            <button onclick="loadDemoData()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition cursor-pointer flex items-center gap-2">
+
+              <i data-lucide="play" class="w-4 h-4 text-amber-200"></i>
+
+              تشغيل بيانات تجريبية
+
+            </button>
+
+          </div>
+
+        </td>
+      </tr>
+
+    </tbody>
+
+  </table>
+
+</div>
   
     <section id="employee-management-screen" class="hidden space-y-6" aria-label="إدارة الموظفين">
       <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="dashboard-eyebrow">OFAQ SYSTEMS / PEOPLE</p><h2 class="text-2xl font-black text-slate-900">إدارة الموظفين</h2><p class="text-sm text-slate-500 mt-1">ملفات الموظفين وبياناتهم الوظيفية وحالة التعيين.</p></div><div class="flex gap-2"><button type="button" onclick="showDashboardHome()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold">لوحة التحكم</button><button type="button" onclick="openEmployeeProfileModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">إضافة موظف</button></div></div>
