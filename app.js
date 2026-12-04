@@ -8,7 +8,7 @@ lucide.createIcons();
 
     let showLoginModalRequested = false;
     function initBrandLogos() {
-      ['login-brand-logo', 'login-brand-logo-mobile', 'showcase-hero-logo', 'showcase-header-logo', 'ofaq-loader-logo'].forEach(id => {
+      ['login-brand-logo', 'showcase-hero-logo', 'showcase-header-logo', 'ofaq-loader-logo'].forEach(id => {
         const imgEl = document.getElementById(id);
         if (imgEl) {
           imgEl.src = OFOQ_SYSTEMS_LOGO_SVG;
@@ -2423,37 +2423,12 @@ lucide.createIcons();
     persistShiftSettings(false);
     window.addEventListener('load', () => {
       const loader = document.getElementById('ofaq-startup-loader');
-      const loaderStatus = document.getElementById('ofaq-loader-status');
-      const loaderMessages = [
-        'Initializing your workspace',
-        'Preparing HR modules',
-        'Securing your session',
-        'Almost ready'
-      ];
-      let loaderStep = 0;
-      const loaderStatusTimer = window.setInterval(() => {
-        if (!loaderStatus || !document.getElementById('ofaq-startup-loader')) {
-          window.clearInterval(loaderStatusTimer);
-          return;
-        }
-        loaderStep = (loaderStep + 1) % loaderMessages.length;
-        loaderStatus.textContent = loaderMessages[loaderStep];
-        loaderStatus.style.animation = 'none';
-        void loaderStatus.offsetWidth;
-        loaderStatus.style.animation = '';
-      }, 430);
-
       window.setTimeout(() => {
         if (loader) {
           loader.classList.add('is-hidden');
-          window.setTimeout(() => {
-            window.clearInterval(loaderStatusTimer);
-            loader.remove();
-          }, 650);
-        } else {
-          window.clearInterval(loaderStatusTimer);
+          window.setTimeout(() => loader.remove(), 650);
         }
-      }, 1750);
+      }, 1450);
     });
     initBrandLogos();
     getShiftConfig();
