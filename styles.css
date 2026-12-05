@@ -1752,11 +1752,9 @@ html, body { width:100%; max-width:100%; overflow-x:clip !important; }
 #main-table-scroll table.payroll-responsive-table th:nth-child(14),
 #main-table-scroll table.payroll-responsive-table td:nth-child(14) { width:5.5%; }
 #main-table-scroll table.payroll-responsive-table th:nth-child(15),
-#main-table-scroll table.payroll-responsive-table td:nth-child(15) { width:6.5%; }
+#main-table-scroll table.payroll-responsive-table td:nth-child(15) { width:13.5%; }
 #main-table-scroll table.payroll-responsive-table th:nth-child(16),
 #main-table-scroll table.payroll-responsive-table td:nth-child(16) { width:7%; }
-#main-table-scroll table.payroll-responsive-table th:nth-child(17),
-#main-table-scroll table.payroll-responsive-table td:nth-child(17) { width:7%; }
 .payroll-table-caption { background:var(--ofaq-panel,#fff); border-bottom:1px solid var(--ofaq-border,#e2e8f0); }
 #app-main .grid, #app-main .flex { min-width:0; }
 #app-main .overflow-x-auto { overflow-x:hidden !important; }
@@ -1836,3 +1834,72 @@ html, body { width:100%; max-width:100%; overflow-x:clip !important; }
 .attendance-employee-empty{text-align:center!important;padding:22px!important;color:#94a0ad!important}
 .attendance-employee-foot{padding-top:8px;color:#8a97a5;font-size:10px;font-weight:700}
 @media(max-width:640px){.attendance-employee-head{align-items:stretch}.attendance-employee-search{width:100%}.attendance-employee-table{min-width:560px}}
+
+/* Payroll table: give every column comfortable room after removing Notes.
+   Keep all payroll fields visible and allow horizontal scrolling on small screens. */
+#main-table-scroll {
+  width:100% !important; max-width:100% !important;
+  overflow-x:auto !important; overflow-y:visible !important;
+  -webkit-overflow-scrolling:touch; scrollbar-gutter:stable;
+}
+#main-table-scroll table.payroll-responsive-table {
+  width:max-content !important; min-width:1700px !important;
+  max-width:none !important; table-layout:auto !important;
+  border-collapse:separate; border-spacing:0;
+}
+#main-table-scroll table.payroll-responsive-table th,
+#main-table-scroll table.payroll-responsive-table td {
+  min-width:88px !important; max-width:none !important; width:auto !important;
+  padding:12px 14px !important; font-size:12px !important;
+  line-height:1.5 !important; white-space:normal !important;
+  overflow-wrap:normal !important; word-break:normal !important;
+  vertical-align:middle;
+}
+#main-table-scroll table.payroll-responsive-table th {
+  min-width:105px !important; font-size:12px !important;
+  font-weight:800; text-align:center;
+}
+#main-table-scroll table.payroll-responsive-table th:nth-child(1),
+#main-table-scroll table.payroll-responsive-table td:nth-child(1) { min-width:52px !important; width:52px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(2),
+#main-table-scroll table.payroll-responsive-table td:nth-child(2) { min-width:180px !important; width:180px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(3),
+#main-table-scroll table.payroll-responsive-table td:nth-child(3),
+#main-table-scroll table.payroll-responsive-table th:nth-child(4),
+#main-table-scroll table.payroll-responsive-table td:nth-child(4) { min-width:112px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(5),
+#main-table-scroll table.payroll-responsive-table td:nth-child(5),
+#main-table-scroll table.payroll-responsive-table th:nth-child(6),
+#main-table-scroll table.payroll-responsive-table td:nth-child(6),
+#main-table-scroll table.payroll-responsive-table th:nth-child(7),
+#main-table-scroll table.payroll-responsive-table td:nth-child(7) { min-width:120px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(8),
+#main-table-scroll table.payroll-responsive-table td:nth-child(8),
+#main-table-scroll table.payroll-responsive-table th:nth-child(9),
+#main-table-scroll table.payroll-responsive-table td:nth-child(9),
+#main-table-scroll table.payroll-responsive-table th:nth-child(10),
+#main-table-scroll table.payroll-responsive-table td:nth-child(10),
+#main-table-scroll table.payroll-responsive-table th:nth-child(11),
+#main-table-scroll table.payroll-responsive-table td:nth-child(11),
+#main-table-scroll table.payroll-responsive-table th:nth-child(12),
+#main-table-scroll table.payroll-responsive-table td:nth-child(12),
+#main-table-scroll table.payroll-responsive-table th:nth-child(13),
+#main-table-scroll table.payroll-responsive-table td:nth-child(13),
+#main-table-scroll table.payroll-responsive-table th:nth-child(14),
+#main-table-scroll table.payroll-responsive-table td:nth-child(14) { min-width:132px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(15),
+#main-table-scroll table.payroll-responsive-table td:nth-child(15) { min-width:150px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(16),
+#main-table-scroll table.payroll-responsive-table td:nth-child(16) { min-width:112px !important; }
+#main-table-scroll table.payroll-responsive-table th:nth-child(2),
+#main-table-scroll table.payroll-responsive-table td:nth-child(2) {
+  position:sticky; right:0; z-index:3; background:var(--ofaq-panel,#fff);
+}
+#main-table-scroll table.payroll-responsive-table thead th:nth-child(2) { background:#061524; z-index:5; }
+@media (max-width:760px) {
+  #main-table-scroll table.payroll-responsive-table { min-width:1650px !important; }
+  #main-table-scroll table.payroll-responsive-table th,
+  #main-table-scroll table.payroll-responsive-table td {
+    display:table-cell !important; padding:10px 12px !important; font-size:11px !important;
+  }
+}

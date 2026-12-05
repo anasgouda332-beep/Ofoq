@@ -834,7 +834,7 @@ lucide.createIcons();
         employeesData = [];
         document.getElementById('employees-tbody').innerHTML = `
           <tr>
-            <td colspan="18" class="py-12 text-center text-slate-400 font-bold">تم حذف بيانات الشهر المحدد من الأرشيف.</td>
+            <td colspan="16" class="py-12 text-center text-slate-400 font-bold">تم حذف بيانات الشهر المحدد من الأرشيف.</td>
           </tr>
         `;
         document.getElementById('active-month-label').textContent =
@@ -1652,7 +1652,7 @@ lucide.createIcons();
       const countLabel = document.getElementById('employee-results-count');
       if (countLabel) countLabel.textContent = `${filtered.length} من ${employeesData.length} موظف`;
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="18" class="py-12 text-center text-slate-500 ofaq-empty-state">
+        tbody.innerHTML = `<tr><td colspan="16" class="py-12 text-center text-slate-500 ofaq-empty-state">
           <div class="flex flex-col items-center gap-2"><i data-lucide="search-x" class="w-8 h-8 opacity-60"></i>
           <strong>لا توجد نتائج مطابقة</strong><span class="text-xs">جرّب تغيير كلمة البحث أو فلتر الحالة.</span></div>
         </td></tr>`;
@@ -1741,12 +1741,6 @@ lucide.createIcons();
                   oninput="updateEmployeeField('${emp.empKey}', 'manualDeduction', this.value)"
                   class="w-14 rounded border border-rose-200 bg-rose-50/30 px-1 py-1 text-xs font-bold text-rose-800 outline-none text-center disabled:bg-slate-100" />
               </div>
-            </td>
-            <td class="py-3 px-2.5">
-              <input type="text" ${disabledAttr} value="${(emp.notes || '').replace(/"/g, '&quot;')}"
-                placeholder="ملاحظات..."
-                oninput="updateEmployeeField('${emp.empKey}', 'notes', this.value)"
-                class="w-32 rounded-lg border border-slate-200 focus:border-indigo-500 bg-white px-2 py-1.5 text-xs text-slate-700 outline-none disabled:bg-slate-100" />
             </td>
             <td class="py-3 px-2.5 bg-emerald-50/50 font-extrabold text-emerald-900 text-xs sm:text-sm whitespace-nowrap cell-net">
               ${formatMoney(emp.netSalary)} ج.م
