@@ -114,15 +114,6 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5">
-          <button id="theme-toggle-showcase" type="button" onclick="toggleTheme()" aria-label="تفعيل الوضع الليلي" title="تفعيل الوضع الليلي"
-            class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white border border-white/20 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition">
-            <i data-lucide="moon" class="w-4 h-4"></i><span>الوضع الليلي</span>
-          </button>
-          <a href="https://wa.me/201007292244?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20OFAQ%20HR" target="_blank" rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/15 text-emerald-200 border border-emerald-400/35 text-xs sm:text-sm font-extrabold px-3.5 py-2 rounded-xl transition">
-            <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400"></i>
-            <span dir="ltr">01007292244</span>
-          </a>
 
           <button type="button" onclick="openLoginModalFromShowcase()"
             class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow transition cursor-pointer">
@@ -168,7 +159,6 @@
             <img id="showcase-hero-logo" src="" alt="شعار Ofaq Systems الدائري" class="w-full h-full object-cover rounded-full" />
           </div>
           <p class="text-xs font-bold text-slate-500 mt-4">Ofaq Systems • أفق سيستمز للحلول التقنية والأنظمة الإدارية</p>
-          <a href="https://wa.me/201007292244?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20OFAQ%20HR" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-emerald-700 mt-1 hover:underline" dir="ltr">01007292244</a>
         </div>
       </div>
 
@@ -298,7 +288,6 @@
     <button type="button" class="sidebar-link" id="sidebar-employees" onclick="showEmployeeDirectory()" title="إدارة الموظفين"><i data-lucide="users"></i><span>إدارة الموظفين</span><span class="sidebar-arrow">‹</span></button>
     <div class="sidebar-divider"></div><p class="sidebar-label">إدارة النظام</p>
     <button id="btn-manage-users" type="button" class="sidebar-link" onclick="openUsersModal()" title="المستخدمون والصلاحيات"><i data-lucide="user-cog"></i><span>المستخدمون والصلاحيات</span></button>
-    <button type="button" class="sidebar-link" onclick="toggleTheme()" title="الوضع الليلي"><i data-lucide="moon-star"></i><span>الوضع الليلي</span></button>
     <button id="btn-export-backup" type="button" class="sidebar-link" onclick="exportFullBackupJson()" title="تصدير نسخة احتياطية"><i data-lucide="database-backup"></i><span>تصدير نسخة احتياطية</span></button>
     <label id="lbl-import-backup" class="sidebar-link sidebar-file-link" for="backup-json-input" title="استيراد نسخة احتياطية"><i data-lucide="database-restore"></i><span>استيراد نسخة احتياطية</span><input id="backup-json-input" type="file" accept=".json" class="hidden" onchange="handleBackupJsonFile(event)" /></label>
     <button id="btn-demo-data" type="button" class="sidebar-link" onclick="loadDemoData()" title="تجربة بيانات جاهزة"><i data-lucide="sparkles"></i><span>تجربة بيانات جاهزة</span></button>
@@ -334,6 +323,18 @@
         </button>
         <button type="button" class="dashboard-action" onclick="document.getElementById('employee-payroll-table')?.scrollIntoView({behavior:'smooth',block:'start'})">
           <i data-lucide="file-spreadsheet"></i><span>كشف الرواتب</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="openUsersModal()">
+          <i data-lucide="user-cog"></i><span>المستخدمون والصلاحيات</span>
+        </button>
+        <button type="button" class="dashboard-action" onclick="exportFullBackupJson()">
+          <i data-lucide="database-backup"></i><span>تصدير نسخة احتياطية</span>
+        </button>
+        <label class="dashboard-action" for="backup-json-input" role="button" tabindex="0">
+          <i data-lucide="database-restore"></i><span>استيراد نسخة احتياطية</span>
+        </label>
+        <button type="button" class="dashboard-action" onclick="downloadTemplateExcel()">
+          <i data-lucide="file-spreadsheet"></i><span>تحميل نموذج Excel</span>
         </button>
       </div>
     </section>
@@ -569,6 +570,29 @@
           <span><i class="legend-dot legend-present"></i> حضور</span>
           <span><i class="legend-dot legend-absent"></i> غياب / بصمة غير مكتملة</span>
         </div>
+        <div class="attendance-employee-panel">
+          <div class="attendance-employee-head">
+            <div>
+              <h4>تفاصيل حضور الموظفين</h4>
+              <p>ملخص أيام الحضور والغياب لكل موظف في الملف الحالي</p>
+            </div>
+            <label class="attendance-employee-search">
+              <i data-lucide="search" class="w-4 h-4"></i>
+              <input id="attendance-employee-search" type="search" placeholder="ابحث باسم الموظف..." oninput="filterAttendanceEmployeeRows(this.value)" />
+            </label>
+          </div>
+          <div class="attendance-employee-table-wrap">
+            <table class="attendance-employee-table">
+              <thead><tr>
+                <th>اسم الموظف</th><th>أيام الحضور</th><th>أيام الغياب</th><th>نسبة الحضور</th><th>الحالة</th>
+              </tr></thead>
+              <tbody id="attendance-employee-rows">
+                <tr><td colspan="5" class="attendance-employee-empty">ارفع ملف البصمة لعرض أسماء الموظفين وتفاصيل حضورهم.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="attendance-employee-foot" id="attendance-employee-count">0 موظف</div>
+        </div>
       </article>
 
       <article class="dashboard-insight-card">
@@ -693,173 +717,49 @@
         <span class="font-semibold">كشف الرواتب — عرض متكيف مع مساحة الشاشة</span>
       </div>
 
-    <style>
-  /* منع تقسيم الأرقام والمدد على أكثر من سطر */
-  .payroll-responsive-table th,
-  .payroll-responsive-table td {
-    white-space: nowrap !important;
-    vertical-align: middle;
-  }
-
-  /* تنسيق الجدول */
-  .table-scroll-wrapper {
-    width: 100%;
-    overflow-x: auto;
-    overflow-y: visible;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .payroll-responsive-table {
-    width: 100%;
-    min-width: 1500px;
-    border-collapse: collapse;
-    text-align: right;
-  }
-
-  .payroll-responsive-table th,
-  .payroll-responsive-table td {
-    padding: 12px 10px;
-  }
-
-  /* تثبيت عمود الموظف */
-  .payroll-responsive-table th:nth-child(2),
-  .payroll-responsive-table td:nth-child(2) {
-    position: sticky;
-    right: 0;
-    z-index: 10;
-    background: white;
-  }
-
-  .payroll-responsive-table th:nth-child(2) {
-    background: #061524;
-    z-index: 30;
-  }
-
-  /* محاذاة أعمدة الوقت */
-  .payroll-responsive-table td:nth-child(5),
-  .payroll-responsive-table td:nth-child(6),
-  .payroll-responsive-table td:nth-child(7) {
-    text-align: center;
-    min-width: 100px;
-  }
-</style>
-
-<div id="main-table-scroll" class="table-scroll-wrapper">
-
-  <table class="payroll-responsive-table w-full text-right border-collapse">
-
-    <thead>
-      <tr class="bg-[#061524] text-white text-xs font-bold">
-
-        <th class="py-3.5 px-2.5">#</th>
-
-        <th class="py-3.5 px-2.5 sticky right-0 bg-[#061524] z-20">
-          الموظف
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center">
-          أيام الحضور
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center text-rose-300">
-          الغياب
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center">
-          ساعات العمل
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center text-rose-300">
-          التأخير
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center">
-          إضافي
-        </th>
-
-        <th class="py-3.5 px-2.5 bg-blue-950/80">
-          الراتب الأساسي
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center text-rose-300">
-          خصم غياب/تأخير
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center text-emerald-300">
-          قيمة الإضافي
-        </th>
-
-        <th class="py-3.5 px-2.5 text-amber-200">
-          بدل سهر
-        </th>
-
-        <th class="py-3.5 px-2.5 text-cyan-200">
-          عمولات بيع
-        </th>
-
-        <th class="py-3.5 px-2.5 text-rose-200">
-          السلف (-)
-        </th>
-
-        <th class="py-3.5 px-2.5">
-          حوافز / خصم
-        </th>
-
-        <th class="py-3.5 px-2.5">
-          ملاحظات
-        </th>
-
-        <th class="py-3.5 px-2.5 bg-emerald-900 text-emerald-100">
-          صافي الراتب
-        </th>
-
-        <th class="py-3.5 px-2.5 text-center">
-          المراجعة
-        </th>
-
-      </tr>
-    </thead>
-
-    <tbody id="employees-tbody"
-      class="divide-y divide-slate-200 text-xs sm:text-sm">
-
-      <tr>
-        <td colspan="17"
-          class="py-16 text-center text-slate-400">
-
-          <div class="flex flex-col items-center justify-center max-w-md mx-auto">
-
-            <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-3 text-emerald-600">
-              <i data-lucide="layers" class="w-8 h-8"></i>
-            </div>
-
-            <p class="text-base font-bold text-slate-700">
-              الجدول جاهز لبدء شهر جديد
-            </p>
-
-            <p class="text-xs text-slate-500 mt-1 mb-4">
-              ارفع ملف البصمة للشهر الجديد من الأعلى، أو اختر شهراً سابقاً من قائمة الشهور المحفوظة للرجوع إليه.
-            </p>
-
-            <button onclick="loadDemoData()"
-              class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition cursor-pointer flex items-center gap-2">
-
-              <i data-lucide="play" class="w-4 h-4 text-amber-200"></i>
-
-              تشغيل بيانات تجريبية
-
-            </button>
-
-          </div>
-
-        </td>
-      </tr>
-
-    </tbody>
-
-  </table>
-
-</div>
+      <div id="main-table-scroll" class="table-scroll-wrapper">
+        <table class="payroll-responsive-table w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-[#061524] text-white text-xs font-bold">
+              <th class="py-3.5 px-2.5 whitespace-nowrap">#</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap sticky right-0 bg-[#061524] z-20 shadow-xs ofaq-sticky-employee">الموظف</th>
+                            <th class="py-3.5 px-2.5 text-center whitespace-nowrap">أيام الحضور</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">الغياب</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">ساعات العمل</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">التأخير</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">إضافي</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap bg-blue-950/80">الراتب الأساسي</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-rose-300">خصم غياب/تأخير</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap text-emerald-300">قيمة الإضافي</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-amber-200">بدل سهر</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-cyan-200">عمولات بيع</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap text-rose-200">السلف (-)</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap">حوافز / خصم</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap">ملاحظات</th>
+              <th class="py-3.5 px-2.5 whitespace-nowrap bg-emerald-900 text-emerald-100">صافي الراتب</th>
+              <th class="py-3.5 px-2.5 text-center whitespace-nowrap">المراجعة</th>
+            </tr>
+          </thead>
+          <tbody id="employees-tbody" class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tr>
+              <td colspan="17" class="py-16 text-center text-slate-400">
+                <div class="flex flex-col items-center justify-center max-w-md mx-auto">
+                  <div class="w-16 h-16 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center mb-3 text-emerald-600">
+                    <i data-lucide="layers" class="w-8 h-8"></i>
+                  </div>
+                  <p class="text-base font-bold text-slate-700">الجدول جاهز لبدء شهر جديد</p>
+                  <p class="text-xs text-slate-500 mt-1 mb-4">ارفع ملف البصمة للشهر الجديد من الأعلى، أو اختر شهراً سابقاً من قائمة "الشهور المحفوظة" للرجوع إليه.</p>
+                  <button onclick="loadDemoData()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow transition cursor-pointer flex items-center gap-2">
+                    <i data-lucide="play" class="w-4 h-4 text-amber-200"></i>
+                    تشغيل بيانات تجريبية
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   
     <section id="employee-management-screen" class="hidden space-y-6" aria-label="إدارة الموظفين">
       <div class="flex flex-wrap items-center justify-between gap-3"><div><p class="dashboard-eyebrow">OFAQ SYSTEMS / PEOPLE</p><h2 class="text-2xl font-black text-slate-900">إدارة الموظفين</h2><p class="text-sm text-slate-500 mt-1">ملفات الموظفين وبياناتهم الوظيفية وحالة التعيين.</p></div><div class="flex gap-2"><button type="button" onclick="showDashboardHome()" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-bold">لوحة التحكم</button><button type="button" onclick="openEmployeeProfileModal()" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-extrabold">إضافة موظف</button></div></div>

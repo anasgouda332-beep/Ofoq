@@ -1681,18 +1681,18 @@ lucide.createIcons();
                 : `<span class="bg-emerald-50 text-emerald-700 font-bold px-2 py-0.5 rounded-md text-xs">لا يوجد</span>`
               }
             </td>
-            <td class="py-3 px-2.5 text-center font-bold text-teal-800 payroll-duration-cell">
-              <span class="payroll-duration-value">${formatDuration(emp.workedMins)}</span>
+            <td class="py-3 px-2.5 text-center font-bold text-teal-800 whitespace-nowrap">
+              ${formatDuration(emp.workedMins)}
             </td>
-            <td class="py-3 px-2.5 text-center payroll-duration-cell">
-              ${emp.lateMins > 0
-                ? `<span class="payroll-duration-value bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2 py-0.5 rounded-md text-xs">${formatDuration(emp.lateMins)}</span>`
+            <td class="py-3 px-2.5 text-center whitespace-nowrap">
+              ${emp.lateMins > 0 
+                ? `<span class="bg-rose-50 text-rose-700 border border-rose-200 font-bold px-2 py-0.5 rounded-md text-xs">${formatDuration(emp.lateMins)}</span>`
                 : `<span class="text-emerald-600 font-semibold text-xs">منتظم</span>`
               }
             </td>
-            <td class="py-3 px-2.5 text-center payroll-duration-cell">
-              ${emp.overtimeMins > 0
-                ? `<span class="payroll-duration-value bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-md text-xs">+${formatDuration(emp.overtimeMins)}</span>`
+            <td class="py-3 px-2.5 text-center whitespace-nowrap">
+              ${emp.overtimeMins > 0 
+                ? `<span class="bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold px-2 py-0.5 rounded-md text-xs">+${formatDuration(emp.overtimeMins)}</span>`
                 : `<span class="text-slate-400 text-xs">-</span>`
               }
             </td>
@@ -1786,6 +1786,61 @@ lucide.createIcons();
       updateDashboardInsights({ totalEmps, employeesWithAttendance, totalAbsenceDays, totalLateMins });
     }
 
+    function renderAttendanceEmployeeRows() {
+      const tbody = document.getElementById('attendance-employee-rows');
+      const countEl = document.getElementById('attendance-employee-count');
+      if (!tbody) return;
+
+      if (!rawAttendanceRecords.length) {
+        tbody.innerHTML = '<tr><td colspan="5" class="attendance-employee-empty">ارفع ملف البصمة لعرض أسماء الموظفين وتفاصيل حضورهم.</td></tr>';
+        if (countEl) countEl.textContent = '0 موظف';
+        return;
+      }
+
+      const summary = new Map();
+      rawAttendanceRecords.forEach(record => {
+        if (!record.empKey) return;
+        if (!summary.has(record.empKey)) {
+          summary.set(record.empKey, { empKey: record.empKey, empName: record.empName || 'موظف', present: 0, absent: 0 });
+        }
+        const item = summary.get(record.empKey);
+        if (record.checkIn !== null && record.checkIn !== undefined && record.checkIn !== '') item.present += 1;
+        else item.absent += 1;
+      });
+
+      const rows = Array.from(summary.values()).sort((a, b) => b.absent - a.absent || a.empName.localeCompare(b.empName, 'ar'));
+      tbody.innerHTML = rows.map(item => {
+        const total = item.present + item.absent;
+        const rate = total ? Math.round((item.present / total) * 100) : 0;
+        const status = item.absent > 0
+          ? '<span class="attendance-status attendance-status-warning">توجد أيام غياب</span>'
+          : '<span class="attendance-status attendance-status-good">انتظام كامل</span>';
+        const safeName = String(item.empName).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        const safeKey = encodeURIComponent(String(item.empKey));
+        return `<tr class="attendance-employee-row" data-employee-name="${safeName.toLocaleLowerCase('ar')}">
+          <td><button type="button" class="attendance-employee-name" onclick="openDetailsModal(decodeURIComponent('${safeKey}'))">${safeName}</button></td>
+          <td><strong class="attendance-number-present">${item.present}</strong></td>
+          <td><strong class="attendance-number-absent">${item.absent}</strong></td>
+          <td><div class="attendance-rate"><span>${rate}%</span><i><b style="width:${rate}%"></b></i></div></td>
+          <td>${status}</td>
+        </tr>`;
+      }).join('');
+      if (countEl) countEl.textContent = `${rows.length} موظف`;
+    }
+
+    function filterAttendanceEmployeeRows(query) {
+      const normalized = String(query || '').trim().toLocaleLowerCase('ar');
+      const rows = document.querySelectorAll('#attendance-employee-rows .attendance-employee-row');
+      let visible = 0;
+      rows.forEach(row => {
+        const match = !normalized || (row.dataset.employeeName || '').includes(normalized);
+        row.hidden = !match;
+        if (match) visible += 1;
+      });
+      const countEl = document.getElementById('attendance-employee-count');
+      if (countEl) countEl.textContent = `${visible} من ${rows.length} موظف`;
+    }
+
     function updateDashboardInsights(metrics) {
       const attendanceEl = document.getElementById('dashboard-attendance-chart');
       const payrollEl = document.getElementById('dashboard-payroll-chart');
@@ -1815,6 +1870,9 @@ lucide.createIcons();
           return `<div class="dashboard-day-column" title="${label}: حضور ${value.present}، غياب ${value.absent}"><div class="dashboard-day-bars"><span class="dashboard-day-bar present" style="height:${presentHeight}px"></span><span class="dashboard-day-bar absent" style="height:${absentHeight}px"></span></div><span class="dashboard-day-label">${label}</span></div>`;
         }).join('');
       }
+
+      // قائمة الموظفين أسفل رسم اتجاه الحضور
+      renderAttendanceEmployeeRows();
 
       const topPayroll = [...employeesData].sort((a, b) => Number(b.netSalary || 0) - Number(a.netSalary || 0)).slice(0, 5);
       if (!topPayroll.length) {
@@ -2385,7 +2443,7 @@ lucide.createIcons();
 
     // Theme preference: one source of truth on <html> and <body>.
     function applyTheme(theme) {
-      const dark = theme === 'dark';
+      const dark = false;
       const root = document.documentElement;
       root.setAttribute('data-ofaq-theme', dark ? 'dark' : 'light');
       root.style.colorScheme = dark ? 'dark' : 'light';
@@ -2409,15 +2467,10 @@ lucide.createIcons();
       if (window.lucide && typeof window.lucide.createIcons === 'function') window.lucide.createIcons();
     }
 
-    function toggleTheme() {
-      const currentlyDark = document.documentElement.getAttribute('data-ofaq-theme') === 'dark' || document.body.classList.contains('dark-mode');
-      applyTheme(currentlyDark ? 'light' : 'dark');
-    }
+    function toggleTheme() { applyTheme('light'); }
 
     // Apply before the remaining application initialization.
-    let initialTheme = 'light';
-    try { initialTheme = localStorage.getItem('ofaq_hr_theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
-    applyTheme(initialTheme);
+    applyTheme('light');
 
     restoreShiftSettings();
     persistShiftSettings(false);

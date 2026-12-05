@@ -1812,50 +1812,27 @@ html, body { width:100%; max-width:100%; overflow-x:clip !important; }
 #modal-formula-box { min-width:0; overflow-wrap:anywhere; }
 #modal-formula-box > .grid > div { min-width:0; }
 
-/* Payroll duration fix: keep hour/minute labels on one line */
-#main-table-scroll {
-  overflow-x: auto !important;
-  overflow-y: visible !important;
-  -webkit-overflow-scrolling: touch;
-}
 
-#main-table-scroll table.payroll-responsive-table {
-  table-layout: auto !important;
-  min-width: 1250px !important;
-  width: 100% !important;
-  max-width: none !important;
-}
-
-#main-table-scroll table.payroll-responsive-table th:nth-child(5),
-#main-table-scroll table.payroll-responsive-table td:nth-child(5),
-#main-table-scroll table.payroll-responsive-table th:nth-child(6),
-#main-table-scroll table.payroll-responsive-table td:nth-child(6),
-#main-table-scroll table.payroll-responsive-table th:nth-child(7),
-#main-table-scroll table.payroll-responsive-table td:nth-child(7) {
-  min-width: 82px !important;
-  max-width: none !important;
-  white-space: nowrap !important;
-  overflow-wrap: normal !important;
-  word-break: keep-all !important;
-}
-
-#main-table-scroll .payroll-duration-cell {
-  white-space: nowrap !important;
-  overflow-wrap: normal !important;
-  word-break: keep-all !important;
-}
-
-#main-table-scroll .payroll-duration-value {
-  display: inline-block !important;
-  white-space: nowrap !important;
-  overflow-wrap: normal !important;
-  word-break: keep-all !important;
-  direction: rtl;
-  unicode-bidi: isolate;
-}
-
-@media (max-width: 760px) {
-  #main-table-scroll table.payroll-responsive-table {
-    min-width: 680px !important;
-  }
-}
+/* Attendance employee details inside the daily trend card */
+.attendance-employee-panel{margin-top:22px;padding-top:18px;border-top:1px solid #e9eef3;min-width:0}
+.attendance-employee-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px;flex-wrap:wrap}
+.attendance-employee-head h4{margin:0;color:#183149;font-size:14px;font-weight:900}
+.attendance-employee-head p{margin:4px 0 0;color:#8794a3;font-size:10px;font-weight:600}
+.attendance-employee-search{display:flex;align-items:center;gap:7px;min-width:190px;padding:8px 11px;border:1px solid #e5ebf1;border-radius:10px;background:#fbfcfd;color:#8290a0}
+.attendance-employee-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#26394b;font:inherit;font-size:11px}
+.attendance-employee-table-wrap{max-height:260px;overflow:auto;border:1px solid #edf0f4;border-radius:12px}
+.attendance-employee-table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap}
+.attendance-employee-table th{position:sticky;top:0;z-index:1;padding:10px 12px;background:#f7f9fb;color:#7d8b9b;font-size:10px;font-weight:800}
+.attendance-employee-table td{padding:10px 12px;border-top:1px solid #f0f2f5;color:#526274;font-size:11px}
+.attendance-employee-row:hover{background:#f9fbfc}
+.attendance-employee-name{padding:0;border:0;background:none;color:#1d4058;font:inherit;font-weight:800;cursor:pointer}
+.attendance-employee-name:hover{color:#07966a;text-decoration:underline}
+.attendance-number-present{color:#07966a}.attendance-number-absent{color:#df6572}
+.attendance-rate{display:flex;align-items:center;gap:8px;min-width:75px;color:#43576a;font-weight:800}
+.attendance-rate i{display:block;width:48px;height:5px;overflow:hidden;border-radius:9px;background:#edf1f4}
+.attendance-rate b{display:block;height:100%;border-radius:9px;background:#16a477}
+.attendance-status{display:inline-flex;padding:4px 8px;border-radius:20px;font-size:9px;font-weight:800}
+.attendance-status-good{background:#e8f7f0;color:#07845e}.attendance-status-warning{background:#fff4e5;color:#b7791f}
+.attendance-employee-empty{text-align:center!important;padding:22px!important;color:#94a0ad!important}
+.attendance-employee-foot{padding-top:8px;color:#8a97a5;font-size:10px;font-weight:700}
+@media(max-width:640px){.attendance-employee-head{align-items:stretch}.attendance-employee-search{width:100%}.attendance-employee-table{min-width:560px}}
